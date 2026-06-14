@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chikyu 🌍</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Animated background layer -->
+  <div id="bg-layer">
+    <div id="bg-celestial"></div>
+    <div id="bg-clouds">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+    </div>
+    <div id="bg-stars"></div>
+    <div id="bg-ground"></div>
+  </div>
+
+  <div id="app">
+
+    <!-- ══════════════════════════════════════════════
+         SCREEN: QUIZ
+    ══════════════════════════════════════════════ -->
+    <div id="screen-quiz" class="screen active">
+      <div class="quiz-chikyu-wrap">
+        <div id="quiz-chikyu" class="chikyu-float"></div>
+        <div class="speech-bubble" id="quiz-bubble">
+          <p id="quiz-text">Hi! I'm <strong>Chikyu</strong> 🌍<br/>I'm a tiny living Earth who needs your help! Let me get to know you first...</p>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-progress-dots" id="quiz-dots"></div>
+        <div id="quiz-options" class="options-grid"></div>
+        <button id="quiz-start-btn" class="btn-primary" onclick="startQuiz()">Let's go! 🌱</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         SCREEN: MAIN (Dashboard)
+    ══════════════════════════════════════════════ -->
+    <div id="screen-main" class="screen">
+      <div class="main-header">
+        <div class="header-chikyu-wrap">
+          <div id="main-chikyu" class="chikyu-float chikyu-small"></div>
+        </div>
+        <div class="header-stats">
+          <div class="stat-row">
+            <span class="stat-label">😊 Chikyu's Mood</span>
+            <div class="bar-track">
+              <div id="mood-fill" class="bar-fill bar-mood"></div>
+            </div>
+            <span id="mood-val" class="bar-val">50</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">⚡ EXP</span>
+            <div class="bar-track">
+              <div id="exp-fill" class="bar-fill bar-exp"></div>
+            </div>
+            <span id="exp-val" class="bar-val">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="section-header">
+          <h2>Today's Tasks</h2>
+          <p id="tasks-subtitle" class="subtitle">Complete tasks to make Chikyu happier 🌱</p>
+        </div>
+        <div id="tasks-list" class="tasks-grid"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         SCREEN: SHOP
+    ══════════════════════════════════════════════ -->
+    <div id="screen-shop" class="screen">
+      <div class="shop-header">
+        <h1 class="page-title">Chikyu's Wardrobe 🛍️</h1>
+        <div class="shop-exp-badge">
+          <span>⚡</span><span id="shop-exp-val">0</span><span>EXP</span>
+        </div>
+      </div>
+      <div class="shop-preview-wrap">
+        <div id="shop-chikyu" class="chikyu-float chikyu-shop"></div>
+        <p class="shop-preview-label">Preview</p>
+      </div>
+      <div id="shop-items" class="shop-grid"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         SCREEN: CHAT
+    ══════════════════════════════════════════════ -->
+    <div id="screen-chat" class="screen">
+      <div class="chat-header">
+        <div id="chat-chikyu" class="chikyu-float chikyu-small"></div>
+        <div>
+          <h2>Talk to Chikyu</h2>
+          <p class="subtitle">Ask me anything about the planet 🌍</p>
+        </div>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="chat-input-row">
+        <input id="chat-input" type="text" placeholder="Say something to Chikyu..." autocomplete="off" />
+        <button id="chat-send-btn" onclick="sendChat()" class="btn-send">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /app -->
+
+  <!-- Bottom Navigation (hidden during quiz) -->
+  <nav id="bottom-nav" class="hidden">
+    <button class="nav-btn active" id="nav-main" onclick="showScreen('main')">
+      <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+    </button>
+    <button class="nav-btn" id="nav-shop" onclick="showScreen('shop')">
+      <span class="nav-icon">🛍️</span><span class="nav-label">Shop</span>
+    </button>
+    <button class="nav-btn" id="nav-chat" onclick="showScreen('chat')">
+      <span class="nav-icon">💬</span><span class="nav-label">Chat</span>
+    </button>
+  </nav>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Confetti container -->
+  <div id="confetti-container"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
